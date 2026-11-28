@@ -24,9 +24,10 @@ Your local drive only ever holds the final installed game!
 Upload or store your game repack folder in Google Drive, for example:
 `My Drive / Games_Repacks / <Game Folder Name> /`
 
-If you are using **Google Colab** to transfer direct HTTPS files into Google Drive, use the scripts in [`colab/`](colab/):
-- [`colab/1_mount_and_verify_drive.py`](colab/1_mount_and_verify_drive.py): Checks file sizes, inspects DriveFS `lost_and_found`, and runs `drive.flush_and_unmount()` so large files finish syncing before Colab resets.
-- [`colab/2_rclone_upload_from_colab.py`](colab/2_rclone_upload_from_colab.py): Downloads direct HTTPS links to Colab's local SSD (`/content/temp_dl`) and streams them straight to Google Drive via `rclone move --drive-chunk-size=128M` (avoiding DriveFS FUSE stalls). *(Note: Google Colab's free tier disallows BitTorrent/P2P traffic.)*
+If you are using **Google Colab** to download and upload files into Google Drive, run the scripts in [`colab/`](colab/) **in this exact order**:
+1. [`colab/1_download_to_local_temp.sh`](colab/1_download_to_local_temp.sh): Downloads to Colab's fast local SSD (`/content/Avatar_Temp`) instead of a mounted DriveFS FUSE folder—avoiding 70–96 second write freezes and `lost_and_found` bloat. *(Also shows how to `mv` files out of `/content/drive` and `rm -rf /content/drive` if you downloaded there before mounting. Note: Google Colab's free tier disallows BitTorrent/P2P traffic.)*
+2. [`colab/2_upload_to_gdrive_api.py`](colab/2_upload_to_gdrive_api.py): Authenticates with `google.colab.auth` and uploads `/content/Avatar_Temp` straight to Google Drive API v3 using **100 MB resumable chunks** (`MediaFileUpload`), skipping files that are already uploaded and bypassing DriveFS FUSE completely.
+3. [`colab/1_mount_and_verify_drive.py`](colab/1_mount_and_verify_drive.py): *(Optional)* Mounts Drive to verify file sizes and calls `drive.flush_and_unmount()`.
 
 Verify that **all** `.bin` files and `setup.exe` are completely uploaded to Google Drive before starting installation.
 
