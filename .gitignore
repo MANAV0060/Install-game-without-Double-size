@@ -1,0 +1,7 @@
+# Never commit OAuth tokens, logs, or game binaries!
+rclone.conf
+*.log
+cache/
+*.exe
+*.bin
+*.rar
