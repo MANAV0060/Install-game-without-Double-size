@@ -27,7 +27,7 @@ Upload or store your game repack folder in Google Drive, for example:
 If you are using **Google Colab** to download and upload files into Google Drive, run the scripts in [`colab/`](colab/) **in this exact order**:
 1. [`colab/1_download_to_local_temp.sh`](colab/1_download_to_local_temp.sh): Downloads to Colab's fast local SSD (`/content/Avatar_Temp`) instead of a mounted DriveFS FUSE folder—avoiding 70–96 second write freezes and `lost_and_found` bloat. *(Also shows how to `mv` files out of `/content/drive` and `rm -rf /content/drive` if you downloaded there before mounting. Note: Google Colab's free tier disallows BitTorrent/P2P traffic.)*
 2. [`colab/2_upload_to_gdrive_api.py`](colab/2_upload_to_gdrive_api.py): Authenticates with `google.colab.auth` and uploads `/content/Avatar_Temp` straight to Google Drive API v3 using **100 MB resumable chunks** (`MediaFileUpload`), skipping files that are already uploaded and bypassing DriveFS FUSE completely.
-3. [`colab/1_mount_and_verify_drive.py`](colab/1_mount_and_verify_drive.py): *(Optional)* Mounts Drive to verify file sizes and calls `drive.flush_and_unmount()`.
+3. [`colab/3_verify_drive_mount.py`](colab/3_verify_drive_mount.py): *(Optional)* Mounts Drive to verify file sizes after uploading.
 
 Verify that **all** `.bin` files and `setup.exe` are completely uploaded to Google Drive before starting installation.
 
