@@ -5,3 +5,5 @@ cache/
 *.exe
 *.bin
 *.rar
+__pycache__/
+*.pyc
