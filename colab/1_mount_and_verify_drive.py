@@ -1,7 +1,6 @@
 """
-Google Colab Helper 1: Safely verify files in mounted Google Drive and flush pending writes.
-Note: Never close or reset a Colab runtime while DriveFS is still uploading large files—
-always run drive.flush_and_unmount() and wait for it to finish.
+Google Colab Helper (Optional Step 3): Mount Google Drive after uploading
+to verify all files and exact sizes are present in My Drive.
 """
 import os
 from google.colab import drive
@@ -15,10 +14,3 @@ if os.path.exists(target_dir):
     os.system(f'ls -lh "{target_dir}"')
 else:
     print(f"Folder not found: {target_dir}")
-
-# 3. Check if any orphaned files got moved to DriveFS lost_and_found
-os.system('ls -lh /root/.config/Google/DriveFS/lost_and_found/*/ 2>/dev/null || echo "No lost_and_found files"')
-
-# 4. Force DriveFS to finish uploading all buffered writes before closing Colab
-drive.flush_and_unmount()
-print("All DriveFS writes flushed and unmounted safely!")
